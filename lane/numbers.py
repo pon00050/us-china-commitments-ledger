@@ -8,7 +8,13 @@ Used by lane/refresh.py (the automatic lane, run from the public repo's protecte
   compute(monthly, esr, defs, ag)    -> {measure key: value object}  (route 1; tools/check_ledger.py is route 2)
 The Census key is sent but never written anywhere.
 """
-import csv, datetime, io, json, re, time, urllib.parse, urllib.request
+import csv, datetime, io, json, pathlib, re, ssl, time, urllib.parse, urllib.request
+
+# USDA's ESR server sends its own certificate without the DigiCert intermediate, which Linux cannot fetch by itself.
+# The intermediate (DigiCert Global G2 TLS RSA SHA256 2020 CA1, valid to 2031-03-29, taken from the certificate's own
+# CA Issuers URL) is added to the system store; verification stays on and still ends at a system-trusted root.
+CTX = ssl.create_default_context()
+CTX.load_verify_locations(cafile=str(pathlib.Path(__file__).resolve().parent / "usda_intermediate.pem"))
 import xml.etree.ElementTree as ET
 
 BASE = "https://api.census.gov/data/timeseries/intltrade/exports/hs"
@@ -43,7 +49,7 @@ def queries(defs, ag):
 def _get(url, tries=2):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90, context=CTX) as r:
                 return r.status, r.read().decode("utf-8")
         except urllib.error.HTTPError as e:
             if e.code < 500 or i:
