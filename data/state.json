@@ -3,9 +3,7 @@
  "controls": {
   "basket_vs_usda_pass": true,
   "hs10_sums_equal_hs4": true,
-  "mismatch_months": [],
-  "no_months_lost": true,
-  "nonsense_empty": true
+  "mismatch_months": []
  },
  "m": {
   "C01.nd": {
