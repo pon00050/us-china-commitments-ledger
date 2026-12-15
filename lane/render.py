@@ -1,50 +1,58 @@
-"""render.py: the only code that turns data/site_state.json into page HTML. Deterministic, standard library only.
+"""render.py: the only code that turns data/state.json into page text. Deterministic, standard library only.
 
-Used by the desk build (release/make_public.py imports the copy in release/public_repo/lane/) and by lane/validate.py
-in the public repo, which re-renders every <!--auto:KEY--> region and compares. A routine that edits its desk copy
-of this file cannot make the public validator accept the result: the validator uses its own pinned copy.
+The desk build fills @@AUTO:KEY@@ placeholders with fill(); the automatic lane re-fills the wrapped regions
+<!--auto:KEY-->…<!--/auto:KEY--> in already-published pages with refill(); lane/validate.py checks that a refreshed page
+differs from the published one only inside those regions and that each region is exactly what this file renders.
+Adapted from masga-ledger's lane/render.py.
 """
-import html, json, re
+import datetime, html, json, re
 
-STATUS_KO = {"drafted": "작성", "submitted": "접수", "received": "접수 완료", "extended": "기간 연장", "decided": "결정",
-             "appealed": "이의신청", "closed": "종결"}
-
-
-def _d(v):
-    return html.escape(v) if v else "—"
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
 def canonical(state):
     return json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
 
 
-def regions(state):
-    """Every renderable region: KEY -> HTML. The build and the validator both call this."""
-    out = {"site.last_checked": _d(state["site"]["last_checked"])}
-    reqs = state.get("requests", [])
-    head_en = "<table><thead><tr><th>Request</th><th>Agency</th><th>Filed</th><th>Status</th><th>Decision due</th><th>Decision</th><th>Decided</th><th>Appeal by</th></tr></thead><tbody>"
-    head_ko = "<table><thead><tr><th>청구</th><th>기관</th><th>청구일</th><th>상태</th><th>결정 기한</th><th>결정</th><th>결정일</th><th>이의신청 기한</th></tr></thead><tbody>"
-    rows_en, rows_ko = [], []
-    for r in reqs:
-        due = r.get("extended_due") or r.get("decision_due")
-        rows_en.append(f"<tr><td>{html.escape(r['id'])}</td><td>{html.escape(r['agency'])}</td><td>{_d(r.get('filed'))}</td><td>{html.escape(r['status'])}</td>"
-                       f"<td>{_d(due)}</td><td>{html.escape(r.get('decision_type') or 'pending')}</td><td>{_d(r.get('decision_date'))}</td><td>{_d(r.get('appeal_deadline'))}</td></tr>")
-        rows_ko.append(f"<tr><td>{html.escape(r['id'])}</td><td>{html.escape(r['agency'])}</td><td>{_d(r.get('filed'))}</td><td>{html.escape(STATUS_KO.get(r['status'], r['status']))}</td>"
-                       f"<td>{_d(due)}</td><td>{html.escape(r.get('decision_type') or 'pending')}</td><td>{_d(r.get('decision_date'))}</td><td>{_d(r.get('appeal_deadline'))}</td></tr>")
-    out["requests.en"] = head_en + "".join(rows_en) + "</tbody></table>"
-    out["requests.ko"] = head_ko + "".join(rows_ko) + "</tbody></table>"
+def _period(a, b):
+    ya, ma, yb, mb = a[:4], int(a[5:]), b[:4], int(b[5:])
+    if ya == yb:
+        return f"{MONTHS[ma - 1]} {ya}" if ma == mb else f"{MONTHS[ma - 1]}–{MONTHS[mb - 1]} {ya}"
+    return f"{MONTHS[ma - 1]} {ya}–{MONTHS[mb - 1]} {yb}"
+
+
+def _day(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
+def measure_text(fmt, m, d):
+    v = m["value"]
+    if fmt == "mt":
+        return f"{v / 1e6:.2f} Mt ({_period(m['from'], m['through'])})"
+    if fmt == "mt_of":
+        return f"{v / 1e6:.2f} Mt ({_period(m['from'], m['through'])}), {v / d['target']:.0%} of {d['target'] / 1e6:.0f} Mt"
+    if fmt == "kt_of":
+        return f"{v / 1000:.2f} Mt by {_day(m['through'])}, {v / d['target']:.0%} of {d['target'] / 1000:.0f} Mt"
+    if fmt == "m3":
+        return f"{v:,.0f} cubic metres ({_period(m['from'], m['through'])})"
+    if fmt == "bn_pace":
+        pace = v * 12 / m["months"] if m["months"] else 0
+        return f"${v / 1e9:.2f}bn ({_period(m['from'], m['through'])}), a full-year pace of about ${pace / 1e9:.1f}bn"
+    if fmt == "pct_gap":
+        return f"{abs(v):.1f}%"
+    raise ValueError(fmt)
+
+
+def regions(state, defs):
+    out = {"site.last_checked": html.escape(state["site"]["last_checked"])}
     w = sorted(state.get("watch", []), key=lambda x: (x["date"], x["id"]))
-    def wrow(x, lang):
-        title = x["title_en"] if lang == "en" else x["title_ko"]
-        lab = ""
-        if x.get("auto_added"):
-            lab = f' <span class="auto">(auto-added {html.escape(x["auto_added"])})</span>' if lang == "en" else f' <span class="auto">(자동 추가 {html.escape(x["auto_added"])})</span>'
-        return f"<tr><td>{html.escape(x['date'])}</td><td>{html.escape(title)}{lab}</td><td><a href=\"sources.html\">{html.escape(x['source'])}</a></td></tr>"
-    out["watch.en"] = "<table><thead><tr><th>Date</th><th>What to watch</th><th>Source</th></tr></thead><tbody>" + "".join(wrow(x, "en") for x in w) + "</tbody></table>"
-    out["watch.ko"] = "<table><thead><tr><th>날짜</th><th>지켜볼 일정</th><th>출처</th></tr></thead><tbody>" + "".join(wrow(x, "ko") for x in w) + "</tbody></table>"
-    rl = state.get("rows", {})
-    out["rows.en"] = "<p class=\"meta\">Row last checked: " + ", ".join(f"{html.escape(k)} {_d(rl[k].get('last_checked'))}" for k in sorted(rl)) + ".</p>"
-    out["rows.ko"] = "<p class=\"meta\">행별 최근 점검: " + ", ".join(f"{html.escape(k)} {_d(rl[k].get('last_checked'))}" for k in sorted(rl)) + ".</p>"
+    out["watch.en"] = ("<table><thead><tr><th>Date</th><th>What to watch</th></tr></thead><tbody>"
+                       + "".join(f"<tr><td>{html.escape(x['date'])}</td><td>{html.escape(x['title_en'])}</td></tr>" for x in w)
+                       + "</tbody></table>")
+    for d in defs["measures"]:
+        m = state["m"].get(d["key"])
+        out[f"m.{d['key']}"] = html.escape(measure_text(d["fmt"], m, d)) if m else "not available"
     return out
 
 
@@ -52,30 +60,45 @@ def wrap(key, inner):
     return f"<!--auto:{key}-->{inner}<!--/auto:{key}-->"
 
 
-def fill(page_html, state):
-    """Replace @@AUTO:KEY@@ placeholders (a whole <p> for block regions, inline otherwise) with wrapped regions."""
-    r = regions(state)
-    for k, v in r.items():
+def fill(page_html, state, defs):
+    """Build time: replace @@AUTO:KEY@@ placeholders (a whole <p> for block regions, inline otherwise)."""
+    for k, v in regions(state, defs).items():
         page_html = page_html.replace(f"<p>@@AUTO:{k}@@</p>", wrap(k, v)).replace(f"@@AUTO:{k}@@", wrap(k, v))
     if "@@AUTO:" in page_html:
         raise ValueError("unknown @@AUTO:...@@ placeholder in page")
     return page_html
 
 
-# Regions that only say when something was last checked. A new check date is not a change to the page: Google uses
-# lastmod only when it is "consistently and verifiably accurate" (Search Central, "Build and submit a sitemap").
-CHECK_DATE_REGIONS = ("site.last_checked", "rows.en", "rows.ko")
+REGION = re.compile(r"<!--auto:([\w.]+)-->.*?<!--/auto:\1-->", re.S)
+
+
+def refill(page_html, state, defs):
+    """Refresh time: re-render every wrapped region from the state. Unknown region keys are an error."""
+    r = regions(state, defs)
+
+    def sub(m):
+        if m.group(1) not in r:
+            raise ValueError(f"unknown region {m.group(1)}")
+        return wrap(m.group(1), r[m.group(1)])
+    return REGION.sub(sub, page_html)
+
+
+def strip_regions(page_html):
+    """The page with every region emptied: what must stay byte-identical across an automatic refresh."""
+    return REGION.sub(lambda m: f"<!--auto:{m.group(1)}--><!--/auto:{m.group(1)}-->", page_html)
+
+
+CHECK_DATE_REGIONS = ("site.last_checked",)
 
 
 def page_content(page_html):
-    """The page with its check-date regions emptied: what counts as the page's content for lastmod."""
+    """The page with its check-date region emptied: what counts as the page's content for sitemap lastmod."""
     for k in CHECK_DATE_REGIONS:
         page_html = re.sub(rf"<!--auto:{re.escape(k)}-->.*?<!--/auto:{re.escape(k)}-->", f"<!--auto:{k}--><!--/auto:{k}-->", page_html, flags=re.S)
     return page_html
 
 
 def old_lastmods(sitemap_xml, live_url):
-    """{page out-name: lastmod} from a published sitemap.xml ('' maps to index.html)."""
     out = {}
     for loc, lm in re.findall(r"<loc>([^<]*)</loc><lastmod>([^<]*)</lastmod>", sitemap_xml or ""):
         if loc.startswith(live_url):
@@ -84,8 +107,6 @@ def old_lastmods(sitemap_xml, live_url):
 
 
 def sitemap_lastmod(out_name, old_html, new_html, old_lastmod, state):
-    """A page keeps its published lastmod while its content is unchanged; a changed or new page gets the date of the
-    check that produced it (site.last_checked). Deterministic: a rebuild of the published state changes nothing."""
     if old_html is not None and old_lastmod and page_content(old_html) == page_content(new_html):
         return old_lastmod
     return state["site"]["last_checked"]

@@ -1,0 +1,15 @@
+{
+ "_note": "Every figure on the site. kind: qty (Census quantity, one unit), esr (USDA weekly sales, latest week), basket (WTO Annex 1 agricultural exports less soybeans), basket_control (basket + soybeans for a full year vs USDA's published total). Windows run from start to the latest released month, capped at end.",
+ "census_country": "5700",
+ "census_from": "2025-01",
+ "measures": [
+  {"key": "C01.nd", "row": "C01", "rung": 3, "label": "Soybeans shipped, Nov-Dec 2025", "kind": "qty", "series": "soybeans_hs10", "unit": "T", "start": "2025-11", "end": "2025-12", "fmt": "mt"},
+  {"key": "C02.cal", "row": "C02", "rung": 3, "label": "Soybeans shipped, calendar 2026", "kind": "qty", "series": "soybeans_hs10", "unit": "T", "start": "2026-01", "end": "2026-12", "fmt": "mt_of", "target": 25000000},
+  {"key": "C02.my", "row": "C02", "rung": null, "label": "Soybean sales, marketing year 2026/27 (accumulated exports + outstanding sales)", "kind": "esr", "commodity": "801", "marketing_year": "Sep 2026/Aug 2027", "field": "TotalCommitment", "fmt": "kt_of", "target": 25000},
+  {"key": "C03.sorg", "row": "C03", "rung": 4, "label": "Sorghum shipped since December 2025", "kind": "qty", "series": "sorghum_hs10", "unit": "T", "start": "2025-12", "end": "2026-12", "fmt": "mt"},
+  {"key": "C04.logs", "row": "C04", "rung": 4, "label": "Logs shipped since December 2025", "kind": "qty", "series": "logs_hs10", "unit": "M3", "start": "2025-12", "end": "2026-12", "fmt": "m3"},
+  {"key": "C05.ytd", "row": "C05", "rung": 3, "label": "Agricultural exports other than soybeans, calendar 2026", "kind": "basket", "start": "2026-01", "end": "2026-12", "fmt": "bn_pace"},
+  {"key": "C05.ka", "row": "C05", "rung": null, "label": "Check: difference between 2025 agricultural exports by this definition and USDA's published total", "kind": "basket_control", "year": "2025", "published_usd": 8373885287, "published_source": "USDA ERS, FATUS calendar-year data, China, Agricultural total, 2025", "tolerance": 0.03, "fmt": "pct_gap"},
+  {"key": "C07.coal", "row": "C07", "rung": null, "label": "Coal shipped, calendar 2026 (baseline)", "kind": "qty", "series": "coal_hs10", "unit": "T", "start": "2026-01", "end": "2026-12", "fmt": "mt"}
+ ]
+}

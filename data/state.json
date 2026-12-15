@@ -1,0 +1,82 @@
+{
+ "census_through": "2026-10",
+ "controls": {
+  "basket_vs_usda_pass": true,
+  "hs10_sums_equal_hs4": true,
+  "mismatch_months": []
+ },
+ "m": {
+  "C01.nd": {
+   "from": "2025-11",
+   "months": 2,
+   "through": "2025-12",
+   "value": 1240445.0
+  },
+  "C02.cal": {
+   "from": "2026-01",
+   "months": 10,
+   "through": "2026-10",
+   "value": 18872465.0
+  },
+  "C02.my": {
+   "through": "2026-12-03",
+   "value": 19769.497
+  },
+  "C03.sorg": {
+   "from": "2025-12",
+   "months": 11,
+   "through": "2026-10",
+   "value": 3951205.0
+  },
+  "C04.logs": {
+   "from": "2025-12",
+   "months": 11,
+   "through": "2026-10",
+   "value": 868199.0
+  },
+  "C05.ka": {
+   "ours_usd": 8267489160,
+   "pass": true,
+   "published_usd": 8373885287,
+   "value": -1.27
+  },
+  "C05.ytd": {
+   "from": "2026-01",
+   "months": 10,
+   "through": "2026-10",
+   "value": 5172857558
+  },
+  "C07.coal": {
+   "from": "2026-01",
+   "months": 10,
+   "through": "2026-10",
+   "value": 361880.0
+  }
+ },
+ "site": {
+  "last_checked": "2026-12-15"
+ },
+ "watch": [
+  {
+   "date": "2026-12-31",
+   "id": "C17",
+   "source": "whitehouse_2025_11",
+   "title_en": "China's tariff exclusions expire (C17)",
+   "title_ko": "C17"
+  },
+  {
+   "date": "2027-01-10",
+   "id": "KL",
+   "source": "mofcom_ann_2026_58",
+   "title_en": "Kuala Lumpur arrangement and the rare-earth control suspension expire (C08, C11); 24% tariff suspension (C13); unreliable-entity suspension (C14); shipping countermeasures (C16)",
+   "title_ko": "KL"
+  },
+  {
+   "date": "2027-01-27",
+   "id": "C09",
+   "source": "mofcom_2026_11_ann46_continue",
+   "title_en": "Suspension of the gallium, germanium and antimony ban on the US expires (C09)",
+   "title_ko": "C09"
+  }
+ ]
+}

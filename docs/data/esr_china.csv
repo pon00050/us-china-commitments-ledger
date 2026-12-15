@@ -1,0 +1,21 @@
+commodity,period_ending,marketing_year,field,value
+701,11/26/2026,Sep 2026/Aug 2027,NetSales,0
+701,11/26/2026,Sep 2026/Aug 2027,OutstandingSales,2.35
+701,11/26/2026,Sep 2026/Aug 2027,WeeklyExports,0.551
+701,11/26/2026,Sep 2026/Aug 2027,AccumulatedExports,15.989
+701,11/26/2026,Sep 2026/Aug 2027,TotalCommitment,18.339
+701,12/03/2026,Sep 2026/Aug 2027,NetSales,0
+701,12/03/2026,Sep 2026/Aug 2027,OutstandingSales,2.35
+701,12/03/2026,Sep 2026/Aug 2027,WeeklyExports,0
+701,12/03/2026,Sep 2026/Aug 2027,AccumulatedExports,15.989
+701,12/03/2026,Sep 2026/Aug 2027,TotalCommitment,18.339
+801,11/26/2026,Sep 2026/Aug 2027,NetSales,965.888
+801,11/26/2026,Sep 2026/Aug 2027,OutstandingSales,7512
+801,11/26/2026,Sep 2026/Aug 2027,WeeklyExports,458.888
+801,11/26/2026,Sep 2026/Aug 2027,AccumulatedExports,10750.878
+801,11/26/2026,Sep 2026/Aug 2027,TotalCommitment,18262.878
+801,12/03/2026,Sep 2026/Aug 2027,NetSales,1506.619
+801,12/03/2026,Sep 2026/Aug 2027,OutstandingSales,8205
+801,12/03/2026,Sep 2026/Aug 2027,WeeklyExports,813.619
+801,12/03/2026,Sep 2026/Aug 2027,AccumulatedExports,11564.497
+801,12/03/2026,Sep 2026/Aug 2027,TotalCommitment,19769.497

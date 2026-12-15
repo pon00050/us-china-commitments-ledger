@@ -45,14 +45,14 @@ for r in rows("headline.csv"):
     if str(calc.get(r["metric"])) != r["value"]:
         FAILS.append(f"headline {r['metric']}: published {r['value']}, recomputed {calc.get(r['metric'])}")
 
-monthly = rows("census_monthly.csv")
+# every Census quantity in data/measures.csv, recomputed from the per-code rows
+by_code = rows("census_by_code.csv")
 for m in rows("measures.csv"):
-    if m["kind"] != "census":
+    if m["kind"] != "qty":
         continue
-    months = set(m["months"].split())
-    v = sum(float(r["qty"]) for r in monthly if r["series"] == m["series"] and r["unit"] == m["unit"] and r["month"] in months)
+    v = sum(float(r["qty"] or 0) for r in by_code if r["series"] == m["series"] and r["unit"] == m["unit"] and m["from"] <= r["month"] <= m["through"])
     if abs(v - float(m["value"])) > 1e-6 * max(1.0, v):
-        FAILS.append(f"measure {m['row']} '{m['label']}': published {m['value']}, recomputed {v}")
+        FAILS.append(f"measure {m['key']}: published {m['value']}, recomputed {v}")
 
 if "--fetch" in sys.argv:
     url = {r["id"]: r["url"] for r in src}
