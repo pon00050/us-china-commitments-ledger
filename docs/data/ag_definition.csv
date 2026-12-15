@@ -1,0 +1,56 @@
+hs_code,level,action,reason,source
+01,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+02,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+03,HS2,exclude,"fish and crustaceans: ""less fish and fish products""",WTO AoA Annex 1
+04,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+05,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+06,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+07,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+08,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+09,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+10,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+11,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+12,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+13,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+14,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+15,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+16,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+17,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+18,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+19,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+20,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+21,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+22,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+23,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+24,HS2,include,HS Chapters 1 to 24,WTO AoA Annex 1
+1504,HS4,exclude,fish and fish products: fats and oils of fish,WTO AoA Annex 1
+1604,HS4,exclude,fish and fish products: prepared fish,WTO AoA Annex 1
+1605,HS4,exclude,fish and fish products: prepared crustaceans and molluscs,WTO AoA Annex 1
+230120,HS6,exclude,fish and fish products: fish meal,WTO AoA Annex 1
+1603,HS10-desc,exclude,fish and fish products: extracts of fish/crustaceans only (meat extracts stay in),WTO AoA Annex 1
+1201,HS4,exclude,"soybeans: the US text counts the $17bn ""in addition to the soybean purchase commitments""",White House, May 2026 (whitehouse_2026_05)
+290543,HS6,include,Annex 1 (ii): mannitol,WTO AoA Annex 1
+290544,HS6,include,Annex 1 (ii): sorbitol,WTO AoA Annex 1
+3301,HS4,include,Annex 1 (ii): essential oils,WTO AoA Annex 1
+3501,HS4,include,Annex 1 (ii): albuminoidal,WTO AoA Annex 1
+3502,HS4,include,Annex 1 (ii): albumins,WTO AoA Annex 1
+3503,HS4,include,Annex 1 (ii): gelatin,WTO AoA Annex 1
+3504,HS4,include,Annex 1 (ii): peptones,WTO AoA Annex 1
+3505,HS4,include,Annex 1 (ii): modified starches,WTO AoA Annex 1
+380910,HS6,include,Annex 1 (ii): finishing agents,WTO AoA Annex 1
+382460,HS6,include,Annex 1 (ii): sorbitol n.e.p. (Annex 1 cites HS1992 3823.60),WTO AoA Annex 1
+4101,HS4,include,Annex 1 (ii): hides,WTO AoA Annex 1
+4102,HS4,include,Annex 1 (ii): sheepskins,WTO AoA Annex 1
+4103,HS4,include,Annex 1 (ii): other hides,WTO AoA Annex 1
+4301,HS4,include,Annex 1 (ii): raw furskins,WTO AoA Annex 1
+5001,HS4,include,Annex 1 (ii): silk cocoons,WTO AoA Annex 1
+5002,HS4,include,Annex 1 (ii): raw silk,WTO AoA Annex 1
+5003,HS4,include,Annex 1 (ii): silk waste,WTO AoA Annex 1
+5101,HS4,include,Annex 1 (ii): wool,WTO AoA Annex 1
+5102,HS4,include,Annex 1 (ii): animal hair,WTO AoA Annex 1
+5103,HS4,include,Annex 1 (ii): wool waste,WTO AoA Annex 1
+5201,HS4,include,Annex 1 (ii): raw cotton,WTO AoA Annex 1
+5202,HS4,include,Annex 1 (ii): cotton waste,WTO AoA Annex 1
+5203,HS4,include,Annex 1 (ii): cotton carded,WTO AoA Annex 1
+5301,HS4,include,Annex 1 (ii): raw flax,WTO AoA Annex 1
+5302,HS4,include,Annex 1 (ii): raw hemp,WTO AoA Annex 1

@@ -1,0 +1,12 @@
+metric,value,computed_from
+commitments,21,data/commitments.csv
+texts_differ_yes,13,data/commitments.csv
+texts_differ_partly,8,data/commitments.csv
+cells,84,data/ledger.csv
+cells_proven,57,data/ledger.csv
+cells_denied_or_delayed,3,data/ledger.csv
+cells_not_found,8,data/ledger.csv
+cells_not_searched,7,data/ledger.csv
+cells_not_due,9,data/ledger.csv
+expiring_by_2027_01_27,6,data/commitments.csv
+sources,30,data/sources.csv

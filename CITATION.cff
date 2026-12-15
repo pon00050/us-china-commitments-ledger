@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: dataset
+title: "Committed versus Shipped: China's 2025-26 commitments to the United States, two texts against the record"
+abstract: "A ledger of the 21 commitments China made to the United States in 2025-26. For each one it quotes both governments' texts side by side, shows how far the public record proves it has gone, and states the counting basis behind every number."
+authors:
+  - given-names: Jisoo
+    family-names: Yi
+url: "https://pon00050.github.io/us-china-commitments-ledger/"
+repository-code: "https://github.com/pon00050/us-china-commitments-ledger"
+license: CC-BY-4.0
+date-released: 2026-12-15
+keywords:
+  - US-China trade
+  - China commitments
+  - soybeans
+  - rare earths
+  - export controls
+  - MOFCOM
+  - Kuala Lumpur arrangement
+  - public record
+  - reconciliation

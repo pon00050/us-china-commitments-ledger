@@ -1,0 +1,11 @@
+row,label,value,kind,series,unit,months,computed_from
+C01,Shipped Nov-Dec 2025 (t),1240445.0,census,soybeans_hs10,T,2025-11 2025-12,census_monthly.csv
+C02,MY2026/27 total commitments to 2026-12-03 (1000 t),19769.497,esr,TotalCommitment,,,USDA ESR weekly XML
+C02,MY2026/27 accumulated exports to 2026-12-03 (1000 t),11564.497,esr,AccumulatedExports,,,USDA ESR weekly XML
+C02,"Shipped Jan-Oct 2026, calendar basis (t)",18872465.0,census,soybeans_hs10,T,2026-01 2026-02 2026-03 2026-04 2026-05 2026-06 2026-07 2026-08 2026-09 2026-10,census_monthly.csv
+C03,Sorghum shipped Dec 2025-Oct 2026 (t),3951205.0,census,sorghum_hs10,T,2025-12 2026-01 2026-02 2026-03 2026-04 2026-05 2026-06 2026-07 2026-08 2026-09 2026-10,census_monthly.csv
+C04,Logs shipped Dec 2025-Oct 2026 (m3),868199.0,census,logs_hs10,M3,2025-12 2026-01 2026-02 2026-03 2026-04 2026-05 2026-06 2026-07 2026-08 2026-09 2026-10,census_monthly.csv
+C05,Run rate 2026 (USD),6207429070,c05,run_rate_2026_full_year_usd,,,c05_basket_monthly.csv
+C05,Known-answer gap vs USDA 2025 total (%),-1.27,c05,known_answer_2025.gap_pct,,,c05_basket_monthly.csv
+C05,"Agricultural exports less soybeans, Jan-Oct 2026 (USD)",5172857558,c05,basket_2026_ytd_usd,,,c05_basket_monthly.csv
+C07,"Coal shipped Jan-Oct 2026, baseline (t)",361880.0,census,coal_hs10,T,2026-01 2026-02 2026-03 2026-04 2026-05 2026-06 2026-07 2026-08 2026-09 2026-10,census_monthly.csv

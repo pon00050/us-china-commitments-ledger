@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-15",
+ "instrument": "MOFCOM 部令公告 title lists, 2025 and 2026 (gg = announcements, bl = orders), one page per year, unpaginated",
+ "lists": {
+  "https://www.mofcom.gov.cn/zcfb/blgg/gg/2025/index.html": 95,
+  "https://www.mofcom.gov.cn/zcfb/blgg/bl/2025/index.html": 8,
+  "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/index.html": 60,
+  "https://www.mofcom.gov.cn/zcfb/blgg/bl/2026/index.html": 5
+ },
+ "queries": {
+  "CTRL_known_2025_No62": {
+   "regex": "2025年?第62号",
+   "hits": [
+    [
+     "2025-10-09",
+     "商务部公告2025第62号 公布对稀土相关技术实施出口管制的决定",
+     "/zcfb/blgg/gg/2025/art/2025/art_04a2df12aa7c4529be797fd70eaf0dc8.html"
+    ]
+   ]
+  },
+  "CTRL_nonsense_2025_No999": {
+   "regex": "2025年?第999号",
+   "hits": []
+  },
+  "C11_rare_earth": {
+   "regex": "稀土",
+   "hits": [
+    [
+     "2025-10-09",
+     "商务部 海关总署公告2025年第57号 公布对部分中重稀土相关物项实施出口管制的决定",
+     "/zcfb/blgg/gg/2025/art/2025/art_9510f263c3c246d8936fbfa684a58ca8.html"
+    ],
+    [
+     "2025-10-09",
+     "商务部 海关总署公告2025年第56号 公布对部分稀土设备和原辅料相关物项实施出口管制的决定",
+     "/zcfb/blgg/gg/2025/art/2025/art_2212955575594a8f9c518d7317f6189e.html"
+    ],
+    [
+     "2025-10-09",
+     "商务部公告2025第62号 公布对稀土相关技术实施出口管制的决定",
+     "/zcfb/blgg/gg/2025/art/2025/art_04a2df12aa7c4529be797fd70eaf0dc8.html"
+    ],
+    [
+     "2025-10-09",
+     "商务部公告2025第61号 公布对境外相关稀土物项实施出口管制的决定",
+     "/zcfb/blgg/gg/2025/art/2025/art_e2587592fd774f23a62925ee51641071.html"
+    ],
+    [
+     "2025-04-04",
+     "商务部 海关总署公告2025年第18号 公布对部分中重稀土相关物项实施出口管制的决定",
+     "/zcfb/blgg/gg/2025/art/2025/art_5e663d0bfec7452dabd950d0f0e42153.html"
+    ]
+   ]
+  },
+  "C11_tech_equipment": {
+   "regex": "(技术|设备).*(解除|取消|暂停|调整)|(解除|取消|暂停|调整).*(技术|设备)",
+   "hits": [
+    [
+     "2025-07-15",
+     "商务部 科技部公告2025年第28号  关于调整发布《中国禁止出口限制出口技术目录》的公告",
+     "/zcfb/blgg/gg/2025/art/2025/art_aaaf4e92c93b4809a1edc45d8ab9c070.html"
+    ]
+   ]
+  },
+  "C09_general_licence": {
+   "regex": "通用许可",
+   "hits": []
+  },
+  "C15_nexperia": {
+   "regex": "安世|Nexperia|闻泰",
+   "hits": []
+  },
+  "C18_termination": {
+   "regex": "终止|撤销",
+   "hits": []
+  },
+  "C18_analog_chip": {
+   "regex": "模拟芯片",
+   "hits": [
+    [
+     "2025-09-13",
+     "商务部公告2025年第27号 公布对原产于美国的进口相关模拟芯片发起反倾销立案调查",
+     "/zcfb/blgg/gg/2025/art/2025/art_f869de65f7704e529b685f14d81e77ba.html"
+    ]
+   ]
+  },
+  "C18_antidiscrimination": {
+   "regex": "反歧视",
+   "hits": [
+    [
+     "2025-09-13",
+     "商务部公告2025年第50号 公布就美国对华集成电路领域相关措施发起反歧视立案调查",
+     "/zcfb/blgg/gg/2025/art/2025/art_135b05aa9ee34123a210e392797e1e54.html"
+    ],
+    [
+     "2025-03-08",
+     "公布就加拿大对华相关限制性措施进行反歧视调查的裁定",
+     "/zcfb/blgg/gg/2025/art/2025/art_7c7bda0c22be4d3fb7a51327c09bfdc6.html"
+    ],
+    [
+     "2026-02-27",
+     "商务部公告2026年第13号 公布调整对加拿大反歧视措施",
+     "/zcfb/blgg/gg/2026/art/2026/art_64d86f718e704bf6a70a67f98b8eba62.html"
+    ]
+   ]
+  },
+  "C14_UEL": {
+   "regex": "不可靠实体",
+   "hits": [
+    [
+     "2025-10-09",
+     "不可靠实体清单工作机制关于将反无人机技术公司等外国实体列入不可靠实体清单的公告",
+     "/zcfb/blgg/gg/2025/art/2025/art_fa5c991e926144e8a13de34fe1b8e00a.html"
+    ],
+    [
+     "2025-03-04",
+     "不可靠实体清单工作机制关于对美国因美纳公司采取不可靠实体清单处理措施的公告",
+     "/zcfb/blgg/gg/2025/art/2025/art_5476ce842c764bd09fa530b97ebf96bb.html"
+    ],
+    [
+     "2025-03-04",
+     "不可靠实体清单工作机制关于将特科姆公司等10家美国企业列入不可靠实体清单的公告",
+     "/zcfb/blgg/gg/2025/art/2025/art_fe1f402f866f4216b1e835770df96f8c.html"
+    ],
+    [
+     "2025-02-04",
+     "不可靠实体清单工作机制关于将美国PVH集团和因美纳公司列入不可靠实体清单的公告",
+     "/zcfb/blgg/gg/2025/art/2025/art_6af71ac99d00410d895a50abc044d148.html"
+    ],
+    [
+     "2025-01-15",
+     "不可靠实体清单工作机制关于对环太平洋防务公司等4家美国企业采取不可靠实体清单措施的公告",
+     "/zcfb/blgg/gg/2025/art/2025/art_a4e1d7ae955d409780b01fa4a08a1331.html"
+    ],
+    [
+     "2025-01-14",
+     "不可靠实体清单工作机制关于对海岸间电子公司等7家美国企业采取不可靠实体清单措施的公告",
+     "/zcfb/blgg/gg/2025/art/2025/art_4d8f19badfca417b9293f8479181706b.html"
+    ],
+    [
+     "2025-01-02",
+     "不可靠实体清单工作机制关于对洛克希德·马丁导弹与火控公司等10家美国企业采取不可靠实体清单措施的公告",
+     "/zcfb/blgg/gg/2025nswbgg/art/2025/art_6d2af2148a554e58854998d6b0770625.html"
+    ]
+   ]
+  },
+  "C14_suspend": {
+   "regex": "暂停",
+   "hits": [
+    [
+     "2025-11-10",
+     "中华人民共和国商务部令二〇二五年第7号 关于暂停对韩华海洋株式会社5家美国相关子公司实施反制措施一年的决定",
+     "/zcfb/blgg/bl/2025/art/2025/art_ff54f01da8f444519b8801e093f2613d.html"
+    ],
+    [
+     "2026-11-09",
+     "中华人民共和国商务部令二〇二六年第4号 关于继续暂停对韩华海洋株式会社5家美国相关子公司实施反制措施2个月的决定",
+     "/zcfb/blgg/bl/2026/art/2026/art_73a72470e6874f13a88f93c735bd6366.html"
+    ],
+    [
+     "2025-11-07",
+     "商务部、海关总署公告2025年第70号 公布暂停实施商务部、海关总署公告2025年第55号、56号、57号、58号及商务部公告2025年第61号、62号的决定",
+     "/zcfb/blgg/gg/2025/art/2025/art_da147202d0934ddebe252772e95ed7b3.html"
+    ],
+    [
+     "2026-11-09",
+     "商务部、海关总署公告2026年第58号 公布继续暂停实施商务部、海关总署公告2025年第55号、56号、57号、58号及商务部公告2025年第61号、62号的决定",
+     "/zcfb/blgg/gg/2026/art/2026/art_a07d112c0b994050900d5de039df828a.html"
+    ]
+   ]
+  }
+ },
+ "controls": {
+  "known_pass": true,
+  "nonsense_pass": true,
+  "note": "First run used 2025年第62号 and failed: the real title omits 年 (商务部公告2025第62号). Patterns now make 年 optional. Re-run on the saved list pages."
+ },
+ "n_titles": 168
+}
