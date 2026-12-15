@@ -54,6 +54,41 @@ for m in rows("measures.csv"):
     if abs(v - float(m["value"])) > 1e-6 * max(1.0, v):
         FAILS.append(f"measure {m['key']}: published {m['value']}, recomputed {v}")
 
+# the farm-goods basket and its control, and the USDA weekly figure, recomputed from the shipped rows
+FISH = ("FISH", "CRUSTACEAN", "MOLLUSC", "MOLLUSK", "SHRIMP", "CLAM", "AQUATIC")
+ag = rows("ag_definition.csv")
+
+
+def basket(months):
+    tot = 0
+    for a in ag:
+        if a["level"] == "HS2" and a["action"] == "exclude":
+            continue
+        s = f"hs{a['hs_code']}" if a["level"] == "HS2" else ("soybeans_hs1201" if a["hs_code"] == "1201" else f"basket_{a['hs_code']}")
+        sign = 1 if a["action"] == "include" else -1
+        tot += sign * sum(int(r["value_usd"]) for r in by_code if r["series"] == s and r["month"] in months
+                          and (a["level"] != "HS10-desc" or any(w in r["desc"].upper() for w in FISH)))
+    return tot
+
+
+esr = rows("esr_china.csv")
+for m in rows("measures.csv"):
+    if m["kind"] == "basket":
+        months = {r["month"] for r in by_code if m["from"] <= r["month"] <= m["through"]}
+        v = basket(months)
+    elif m["kind"] == "basket_control":
+        months = {f"2025-{i:02d}" for i in range(1, 13)}
+        v = basket(months) + sum(int(r["value_usd"]) for r in by_code if r["series"] == "soybeans_hs1201" and r["month"] in months)
+        v = round((v - 8373885287) / 8373885287 * 100, 2)
+    elif m["kind"] == "esr":
+        cand = [r for r in esr if r["commodity"] == "801" and r["field"] == "TotalCommitment" and r["marketing_year"] == "Sep 2026/Aug 2027"]
+        last = max(cand, key=lambda r: r["period_ending"][6:] + r["period_ending"][:2] + r["period_ending"][3:5])
+        v = float(last["value"])
+    else:
+        continue
+    if abs(v - float(m["value"])) > 1e-6 * max(1.0, abs(v)):
+        FAILS.append(f"measure {m['key']}: published {m['value']}, recomputed {v}")
+
 if "--fetch" in sys.argv:
     url = {r["id"]: r["url"] for r in src}
     for r in led:

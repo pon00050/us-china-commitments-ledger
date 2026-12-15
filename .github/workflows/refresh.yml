@@ -1,0 +1,56 @@
+# Automatic lane: refresh the trade figures from Census and USDA, publish them if lane/validate.py classes the change
+# AUTO (figures and check date only, every control passed, every figure recomputed by a second route), verify the
+# live site, and revert on any mismatch. Runs from this repo's protected main with its own pinned lane/ files.
+# Kill switch: repository variable AUTO_REFRESH = off. A failed run makes GitHub email the owner.
+name: refresh
+on:
+  schedule:
+    - cron: '7 15 * * 5'     # Fridays 15:07 UTC, after USDA's Thursday release; Census monthly data is picked up the same way
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: 'Refresh and validate only; push nothing', type: choice, options: ['yes', 'no'], default: 'yes' }
+      simulate_mismatch: { description: 'Test: treat the live check as failed (forces the revert path)', type: choice, options: ['no', 'yes'], default: 'no' }
+concurrency: { group: publish, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && vars.AUTO_REFRESH != 'off' && (github.event_name == 'schedule' || github.actor == 'pon00050')
+    runs-on: ubuntu-latest
+    environment: refresh
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: old, fetch-depth: 1 }
+      - uses: actions/checkout@v5
+        with: { path: pub, fetch-depth: 0, ssh-key: '${{ secrets.DEPLOY_KEY }}' }
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - name: Refresh (pinned lane/refresh.py from this commit)
+        env: { CENSUS_API_KEY: '${{ secrets.CENSUS_API_KEY }}' }
+        run: python -I -B old/lane/refresh.py pub
+      - name: Validate (pinned lane/validate.py from this commit)
+        run: python -I -B old/lane/validate.py old pub | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish
+        id: push
+        if: github.event_name == 'schedule' || inputs.dry_run == 'no'
+        run: |
+          cd pub
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; echo "pushed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name="us-china-commitments-ledger refresh" -c user.email="8250007+pon00050@users.noreply.github.com" \
+            commit -q -m "Refresh figures $(date -u +%F) (automatic lane; run $GITHUB_RUN_ID)"
+          git push -q origin HEAD:main
+          echo "pushed=yes" >> "$GITHUB_OUTPUT"
+      - name: Live site matches the new fingerprints
+        if: steps.push.outputs.pushed == 'yes'
+        run: |
+          if [ "${{ inputs.simulate_mismatch }}" = "yes" ]; then echo "simulated mismatch"; exit 1; fi
+          python -I -B old/lane/live.py pub 20 30
+      - name: Revert on a failed live check
+        if: failure() && steps.push.outputs.pushed == 'yes'
+        run: |
+          cd pub
+          git -c user.name="us-china-commitments-ledger refresh" -c user.email="8250007+pon00050@users.noreply.github.com" \
+            revert --no-edit HEAD
+          git push -q origin HEAD:main
+          echo "Reverted the automatic refresh; the site is back to the previous published state." >> "$GITHUB_STEP_SUMMARY"
+          exit 1

@@ -1,0 +1,76 @@
+# Gated lane: publish a desk proposal (a status, quote or text change). Owner only: Actions > publish > Run workflow,
+# with the 6-digit code from the authenticator ("pon00050 publish") and the proposal (pull request) number from the
+# "Ready for your code" email. Runs from this repo's protected main; secrets live in the "publish" environment, which only
+# main can use. The Claude GitHub App has no access to this repo, so no routine can start, edit or read this workflow.
+name: publish
+on:
+  workflow_dispatch:
+    inputs:
+      code: { description: '6-digit code from the authenticator (pon00050 publish)', required: true }
+      proposal: { description: 'Desk proposal (pull request) number; blank = publish desk main', required: false, default: '' }
+concurrency: { group: publish, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  publish:
+    if: github.actor == 'pon00050' && github.triggering_actor == 'pon00050' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: publish
+    steps:
+      - name: Mask the code
+        run: echo "::add-mask::${{ inputs.code }}"
+      - uses: actions/checkout@v5
+        with: { path: pub, fetch-depth: 0, ssh-key: '${{ secrets.DEPLOY_KEY }}' }
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - name: Verify the code (pinned public copy; single use)
+        id: code
+        env: { TOTP_SEED: '${{ secrets.TOTP_SEED }}' }
+        run: |
+          LAST=$(git -C pub log -n 200 --format=%B | sed -n 's/^Publish-Code-Step: \([0-9]*\)$/\1/p' | head -1)
+          STEP=$(PUBLISH_TOTP_SEED="$TOTP_SEED" python -I -B pub/lane/totp_verify.py "${{ inputs.code }}" "${LAST:-0}")
+          echo "step=$STEP" >> "$GITHUB_OUTPUT"; echo "code accepted (step $STEP, last used ${LAST:-none})"
+      - name: Desk checkout (deploy key on the private desk)
+        env: { DESK_KEY: '${{ secrets.DESK_KEY }}' }
+        run: |
+          mkdir -p ~/.ssh && printf '%s\n' "$DESK_KEY" > ~/.ssh/desk && chmod 600 ~/.ssh/desk
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/desk -o IdentitiesOnly=yes"
+          git clone -q git@github.com:pon00050/us-china-commitments-desk.git desk
+          cd desk
+          if [ -n "${{ inputs.proposal }}" ]; then
+            git fetch -q origin "pull/${{ inputs.proposal }}/head:prop"
+            git checkout -q prop
+            git merge-base --is-ancestor origin/main HEAD || { echo "REFUSED: desk main has moved since proposal #${{ inputs.proposal }}; update the branch and run again"; exit 1; }
+          fi
+          echo "DESK_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Take the current figures from the public site, then every gate on that desk commit
+        env: { TERMS: '${{ secrets.NEVER_PUBLIC_TERMS }}' }
+        run: |
+          mv pub desk/public
+          cd desk
+          printf '%s' "$TERMS" > release/never_public_terms.json
+          python -I -B -X utf8 tools/sync_numbers.py public
+          bash tools/ci_checks.sh
+      - name: Push the public site (deploy key; the ruleset's only bypass)
+        run: |
+          cd desk/public
+          git config user.name "Jisoo Yi"; git config user.email "8250007+pon00050@users.noreply.github.com"
+          git add -A
+          MSG="Build $(date -u +%F) from desk ${DESK_SHA::7}"
+          git diff --cached --quiet && MSG="Publish check $(date -u +%F) from desk ${DESK_SHA::7}: no site change" || true
+          git commit -q --allow-empty -m "$MSG" -m "Publish-Code-Step: ${{ steps.code.outputs.step }}"
+          git push -q origin HEAD:main
+      - name: Live site matches the published fingerprints
+        run: python -I -B desk/public/lane/live.py desk/public 20 30
+      - name: Record the publish in the desk (figures synced, proposal merged)
+        run: |
+          cd desk
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/desk -o IdentitiesOnly=yes"
+          g() { git -c "user.name=Jisoo Yi" -c "user.email=8250007+pon00050@users.noreply.github.com" "$@"; }
+          rm -f release/never_public_terms.json
+          g add data/state.json data/numbers release/REVIEW_PACKET.md && (g commit -q -m "Sync figures from public at publish" || true)
+          SHA=$(git rev-parse HEAD)
+          g checkout -q main
+          g merge -q --no-ff "$SHA" -m "Publish ${{ inputs.proposal && format('proposal #{0}', inputs.proposal) || 'desk main' }} (code step ${{ steps.code.outputs.step }})" || g merge -q --ff-only "$SHA"
+          git push -q origin HEAD:main
+          for B in $(git ls-remote -q origin 'refs/heads/proposal/*' | awk -v s="$DESK_SHA" '$1==s{print $2}'); do git push -q origin ":$B" || true; done
