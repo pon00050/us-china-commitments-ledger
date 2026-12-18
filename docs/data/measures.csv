@@ -1,7 +1,7 @@
 key,row,label,kind,value,from,through,series,unit,computed_from
 C01.nd,C01,"Soybeans shipped, Nov-Dec 2025",qty,1240445.0,2025-11,2025-12,soybeans_hs10,T,census_by_code.csv
 C02.cal,C02,"Soybeans shipped, calendar 2026",qty,18872465.0,2026-01,2026-10,soybeans_hs10,T,census_by_code.csv
-C02.my,C02,"Soybean sales, marketing year 2026/27 (accumulated exports + outstanding sales)",esr,19769.497,,2026-12-03,,,esr_china.csv
+C02.my,C02,"Soybean sales, marketing year 2026/27 (accumulated exports + outstanding sales)",esr,20542.49,,2026-12-10,,,esr_china.csv
 C03.sorg,C03,Sorghum shipped since December 2025,qty,3951205.0,2025-12,2026-10,sorghum_hs10,T,census_by_code.csv
 C04.logs,C04,Logs shipped since December 2025,qty,868199.0,2025-12,2026-10,logs_hs10,M3,census_by_code.csv
 C05.ytd,C05,"Agricultural exports other than soybeans, calendar 2026",basket,5172857558,2026-01,2026-10,,,census_by_code.csv + ag_definition.csv
