@@ -23,7 +23,7 @@ def sha(p):
 
 
 def write_sums(base, out_name):
-    fs = sorted(p for p in base.rglob("*") if p.is_file() and ".git" not in p.relative_to(base).parts and p.name != out_name)
+    fs = sorted((p for p in base.rglob("*") if p.is_file() and ".git" not in p.relative_to(base).parts and p.name != out_name), key=lambda p: p.relative_to(base).as_posix())
     (base / out_name).write_text("".join(f"{sha(p)}  {p.relative_to(base).as_posix()}\n" for p in fs), encoding="utf-8", newline="\n")
 
 
